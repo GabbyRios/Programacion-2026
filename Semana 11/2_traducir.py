@@ -1,12 +1,4 @@
-"""Parte 3 — Traducir entre los dos lentes.
-
-Cada ejercicio trae una versión resuelta y usted escribe la otra.
-
-Use SU propio código; verificar.py comprueba el resultado.
-"""
-
 import pandas as pd
-
 
 # --- Ejercicio A: de Python nativo a Pandas ----------------------------
 
@@ -38,3 +30,10 @@ def promedio_examen_pandas(df: pd.DataFrame) -> float:
 
 def promedio_examen_nativo(filas: list) -> float:
     """TODO: haga lo mismo con un ciclo for y un acumulador."""
+
+    suma = 0
+
+    for fila in filas:
+        suma += fila["examen"]
+
+    return suma / len(filas)
