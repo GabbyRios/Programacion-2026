@@ -17,4 +17,24 @@ Compruebe: python verificar.py r3
 """
 
 # Escriba TODO su código debajo de esta línea
+from pathlib import Path
+import pandas as pd
 
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+datos = pd.read_csv(RUTA)
+
+MI_ANIO = 2000  # cambie este valor por su año de nacimiento
+
+desde_mi_anio = datos[datos["Año"] >= MI_ANIO]
+muchas_defunciones = datos[datos["Defunciones"] > 25000]
+registro_2020 = datos[datos["Año"] == 2020]
+
+print(desde_mi_anio)
+print("Cantidad de filas:", len(desde_mi_anio))
+
+print(muchas_defunciones)
+print("Cantidad de filas:", len(muchas_defunciones))
+
+print(registro_2020)
+print("Cantidad de filas:", len(registro_2020))

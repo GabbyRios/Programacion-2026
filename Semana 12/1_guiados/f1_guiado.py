@@ -18,4 +18,14 @@ Compruebe: python verificar.py g1
 """
 
 # Escriba TODO su código debajo de esta línea
+from pathlib import Path
+import pandas as pd
 
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+datos = pd.read_csv(RUTA)
+
+print(datos.head(5))
+print(datos.tail(3))
+print(datos.shape)
+print(datos.columns)

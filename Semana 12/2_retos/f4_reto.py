@@ -16,4 +16,25 @@ Compruebe: python verificar.py r4
 """
 
 # Escriba TODO su código debajo de esta línea
+from pathlib import Path
+import pandas as pd
 
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+datos = pd.read_csv(RUTA)
+
+dos_mil = datos[(datos["Año"] >= 2000) & (datos["Año"] <= 2009)]
+
+criticos = datos[(datos["Nacimientos"] < 60000) & (datos["Defunciones"] > 25000)]
+
+orillas = datos[(datos["Año"] < 1955) | (datos["Año"] > 2020)]
+
+intermedios = datos[
+    (datos["Año"] >= 2000)
+    & (datos["Nacimientos"].between(70000, 75000))
+]
+
+print(dos_mil)
+print(criticos)
+print(orillas)
+print(intermedios)

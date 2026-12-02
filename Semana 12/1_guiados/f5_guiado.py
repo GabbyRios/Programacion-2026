@@ -15,4 +15,18 @@ Compruebe: python verificar.py g5
 """
 
 # Escriba TODO su código debajo de esta línea
+from pathlib import Path
+import pandas as pd
 
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+datos = pd.read_csv(RUTA)
+
+datos["Saldo"] = datos["Nacimientos"] - datos["Defunciones"]
+
+saldo_bajo = datos.loc[datos["Saldo"] < 30000, ["Año", "Saldo"]]
+
+ordenados = datos.sort_values(by="Saldo", ascending=True)
+
+print(saldo_bajo)
+print(ordenados.head(5))

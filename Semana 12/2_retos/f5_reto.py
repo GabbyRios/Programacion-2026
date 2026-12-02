@@ -18,4 +18,26 @@ Compruebe: python verificar.py r5
 """
 
 # Escriba TODO su código debajo de esta línea
+from pathlib import Path
+import pandas as pd
 
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+datos = pd.read_csv(RUTA)
+
+datos["Razon"] = datos["Nacimientos"] / datos["Defunciones"]
+
+pocos = datos.loc[datos["Razon"] < 2, ["Año", "Razon"]]
+
+top5 = datos[["Año", "Nacimientos"]].sort_values(
+    by="Nacimientos",
+    ascending=False
+).head(5)
+
+datos["Saldo"] = datos["Nacimientos"] - datos["Defunciones"]
+
+anio_menor_saldo = datos.loc[datos["Saldo"].idxmin(), "Año"]
+
+print(pocos)
+print(top5)
+print("Año con menor saldo:", anio_menor_saldo)
