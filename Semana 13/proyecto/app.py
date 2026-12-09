@@ -34,3 +34,22 @@ Compruebe: python verificar.py app
 """
 
 # Escriba TODO su código debajo de esta línea
+
+from pathlib import Path
+
+import pandas as pd
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+def cargar_datos(ruta):
+    try:
+        df = pd.read_csv(ruta)
+        return df
+    except FileNotFoundError:
+        print(f"Error: No se encontró el archivo {ruta}")
+        return None
+
+if __name__ == "__main__":
+    print("ARCHIVO A LEER", RUTA)
+    datos = cargar_datos(RUTA)
+    print(datos.info())
