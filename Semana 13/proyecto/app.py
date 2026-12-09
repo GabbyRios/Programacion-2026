@@ -37,45 +37,88 @@ Compruebe: python verificar.py app
 
 from datos import preparar_datos
 
-from analisis import filtrar_periodo, resumen
+from analisis import (
+    filtrar_periodo,
+    resumen,
+    anios_saldo_menor,
+    anio_mayor,
+    mi_pregunta
+)
 
+from pathlib import Path
+
+CARPETA = Path(__file__).parent
+GRAFICO = CARPETA / "grafico.png"
+GRAFICO_PERIODO = CARPETA / "grafico_periodo.png"
+GRAFICO_SALDO = CARPETA / "grafico_saldo.png"
 
 df = preparar_datos()
+
 if df is None:
-   input("Cerrando el sistema porque no se pudo cargar los datos. Presione Enter para salir...")
+    input("Cerrando el sistema porque no se pudo cargar los datos. Presione Enter para salir...")
+
 else:
-   print("Bienvenido al sistema de análisis de nacimientos y defunciones.")
-   while True:
-      print("\nMenú:")
-      print("1. Resumen general")
-      print("2. Ver un periodo")
-      print("3. Años con saldo menor que un límite")
-      print("4. Año récord de nacimientos y de defunciones")
-      print("5. Mi pregunta")
-      print("6. Gráfico de tendencia")
-      print("7. Gráfico de un periodo")
-      print("8. Barras del saldo de un periodo")
-      print("0. Salir")
-      
-      opcion = input("Seleccione una opción: ").strip()
-      if opcion == "1":
-         reporte = resumen(df)
-         print("Resumen general:")
-         print(f"Cantidad de registros: {reporte['anios']}")
-         print(f"Total de nacimientos: {reporte['total_nacimientos']}")
-      elif opcion == "2":
-         inicio = int(input("Ingrese el año inicial: "))
-         fin = int(input("Ingrese el año final: "))
-         periodo = filtrar_periodo(df, inicio, fin)
-         print(periodo)
-      elif opcion == "3":
-         pass
-      elif opcion == "4":
-         pass
-      elif opcion == "5":
-         pass
-      elif opcion == "0":
-         break
-         input("Saliendo del sistema. Presione Enter para cerrar...")
-      else:
-         print("Opción no válida. Por favor, intente de nuevo.")
+    print("Bienvenido al sistema de análisis de nacimientos y defunciones.")
+
+    while True:
+
+        print("\nMenú:")
+        print("1. Resumen general")
+        print("2. Ver un periodo")
+        print("3. Años con saldo menor que un límite")
+        print("4. Año récord de nacimientos y de defunciones")
+        print("5. Mi pregunta")
+        print("6. Gráfico de tendencia")
+        print("7. Gráfico de un periodo")
+        print("8. Barras del saldo de un periodo")
+        print("0. Salir")
+
+        try:
+            opcion = input("Seleccione una opción: ").strip()
+
+            if opcion == "1":
+                reporte = resumen(df)
+                print("Resumen general:")
+                print(f"Cantidad de registros: {reporte['anios']}")
+                print(f"Total de nacimientos: {reporte['total_nacimientos']}")
+                print(f"Total de defunciones: {reporte['total_defunciones']}")
+                print(f"Promedio de nacimientos: {reporte['promedio_nacimientos']}")
+
+            elif opcion == "2":
+                inicio = int(input("Ingrese el año inicial: "))
+                fin = int(input("Ingrese el año final: "))
+                periodo = filtrar_periodo(df, inicio, fin)
+                print(periodo)
+
+            elif opcion == "3":
+                limite = int(input("Ingrese el límite: "))
+                print(anios_saldo_menor(df, limite))
+
+            elif opcion == "4":
+                print("Récord de nacimientos:")
+                print(anio_mayor(df, "Nacimientos"))
+                print("Récord de defunciones:")
+                print(anio_mayor(df, "Defunciones"))
+
+            elif opcion == "5":
+                print("¿Cuál fue el año con el mayor saldo poblacional?")
+                print(mi_pregunta(df))
+
+            elif opcion == "6":
+                print("Función pendiente en graficos.py")
+
+            elif opcion == "7":
+                print("Función pendiente en graficos.py")
+
+            elif opcion == "8":
+                print("Función pendiente en graficos.py")
+
+            elif opcion == "0":
+                print("Saliendo del sistema.")
+                break
+
+            else:
+                print("Opción no válida. Por favor, intente de nuevo.")
+
+        except ValueError:
+            print("Debe ingresar números válidos.")
