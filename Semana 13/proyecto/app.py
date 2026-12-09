@@ -1,73 +1,81 @@
-"""PROYECTO · PARTE 1 (GUIADA) — datos.py: la única puerta de entrada a los datos
-Este es el ÚNICO archivo del proyecto que sabe dónde está el CSV y cómo se lee.
-Los demás archivos le piden la tabla a este. No usa menú ni input.
+"""PROYECTO · PARTE 4 (GUIADA) — app.py: el menú que une todo
+Este es el ÚNICO archivo que conversa con la persona: usa input, muestra resultados
+y abre las ventanas de los gráficos. No hace cálculos ni filtros propios: los pide.
 
 PASOS
-  1. Importe pandas con el alias pd, y Path desde la biblioteca pathlib.
+  1. Importe lo necesario de datos (preparar_datos), de analisis y de graficos,
+     y pyplot de matplotlib con el alias plt.
 
-  2. Cree la constante RUTA: la carpeta donde está ESTE archivo (use __file__ y .parent)
-     unida con el nombre "nacimientos_defunciones.csv".
-     Es la única vez que el nombre del CSV aparece en todo el proyecto.
+  2. Las imágenes se guardan en la carpeta del proyecto: arme cada nombre con la
+     carpeta de ESTE archivo (use __file__ y .parent).
 
-  3. Función cargar_datos(ruta)
-       - Intente leer el CSV que está en ruta y devuelva la tabla.
-       - Si el archivo no existe (FileNotFoundError), muestre un mensaje claro
-         y devuelva None. El programa NO debe caerse.
+  3. Función main()
+       a. Pida la tabla con preparar_datos. Si es None, termine.
+       b. Repita este menú hasta que elijan 0:
+            1. Resumen general
+            2. Ver un periodo                   (pide año inicial y final)
+            3. Años con saldo menor que un límite
+            4. Año récord de nacimientos y de defunciones
+            5. Mi pregunta                      (muestre la pregunta y su respuesta)
+            6. Gráfico de tendencia             (guarda grafico.png y lo muestra)
+            7. Gráfico de un periodo            (pide los años; guarda grafico_periodo.png)
+            8. Barras del saldo de un periodo   (pide los años; guarda grafico_saldo.png)
+            0. Salir
+       c. Si escriben letras donde va un número, el programa no debe caerse:
+          avise y vuelva al menú (try/except ValueError).
+       d. Si la opción no existe, avise.
 
-  4. Función agregar_saldo(datos)
-       - Haga una COPIA de la tabla recibida.
-       - En la copia, cree la columna "Saldo" = Nacimientos menos Defunciones.
-       - Devuelva la copia. La tabla original no debe cambiar.
+  4. Llame a main() dentro de  if __name__ == "__main__":
 
-  5. Función preparar_datos()          (no recibe parámetros)
-       - Use cargar_datos con RUTA.
-       - Si lo que obtuvo es None, devuelva None.
-       - Si no, devuelva la tabla con el saldo agregado (use agregar_saldo).
-     Esta es la función que usarán analisis.py, graficos.py y app.py.
-
-  6. Al final, dentro de  if __name__ == "__main__":
-       - Muestre las primeras filas de lo que devuelve preparar_datos.
-       - Pruebe cargar_datos con un archivo que no existe y muestre qué devuelve.
-
-Ejecute:  python proyecto/datos.py
-Compruebe: python verificar.py datos
+Ejecute:  python proyecto/app.py
+Compruebe: python verificar.py app
 
 © 2026 Prof. Andrés Mena Abarca · TD10 Programación · Material de uso educativo.
 """
 
 # Escriba TODO su código debajo de esta línea
 
-from pathlib import Path
+from datos import preparar_datos
 
-import pandas as pd
+from analisis import filtrar_periodo, resumen
 
-RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
 
-def cargar_datos(ruta):
-     try:
-          df = pd.read_csv(ruta)
-          return df
-     except FileNotFoundError:
-          print(f"Error: No se encontró el archivo {ruta}")
-          return None
-
-def agregar_saldo(datos):
-     nuevo_df = datos.copy()
-     nuevo_df['Saldo'] = nuevo_df['Nacimientos'] - nuevo_df['Defunciones']
-     return nuevo_df
-     
-def preparar_datos():
-     """"
-     Carga los datos desde el archivo CSV y agrega la columna 'Saldo'.
-     Devuelve la tabla resultante o None si no se pudo cargar el archivo.
-     """
-     datos = cargar_datos(RUTA)
-     if datos is None:
-          return None
-     else:
-          return agregar_saldo(datos)
-
-if __name__ == "__main__":
-     #print("ARCHIVO A LEER",RUTA)
-     print(preparar_datos().head())
-     print(cargar_datos("archivo_inexistente.csv"))
+df = preparar_datos()
+if df is None:
+   input("Cerrando el sistema porque no se pudo cargar los datos. Presione Enter para salir...")
+else:
+   print("Bienvenido al sistema de análisis de nacimientos y defunciones.")
+   while True:
+      print("\nMenú:")
+      print("1. Resumen general")
+      print("2. Ver un periodo")
+      print("3. Años con saldo menor que un límite")
+      print("4. Año récord de nacimientos y de defunciones")
+      print("5. Mi pregunta")
+      print("6. Gráfico de tendencia")
+      print("7. Gráfico de un periodo")
+      print("8. Barras del saldo de un periodo")
+      print("0. Salir")
+      
+      opcion = input("Seleccione una opción: ").strip()
+      if opcion == "1":
+         reporte = resumen(df)
+         print("Resumen general:")
+         print(f"Cantidad de registros: {reporte['anios']}")
+         print(f"Total de nacimientos: {reporte['total_nacimientos']}")
+      elif opcion == "2":
+         inicio = int(input("Ingrese el año inicial: "))
+         fin = int(input("Ingrese el año final: "))
+         periodo = filtrar_periodo(df, inicio, fin)
+         print(periodo)
+      elif opcion == "3":
+         pass
+      elif opcion == "4":
+         pass
+      elif opcion == "5":
+         pass
+      elif opcion == "0":
+         break
+         input("Saliendo del sistema. Presione Enter para cerrar...")
+      else:
+         print("Opción no válida. Por favor, intente de nuevo.")
