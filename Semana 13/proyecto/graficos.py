@@ -36,3 +36,14 @@ Compruebe: python verificar.py graficos
 """
 
 # Escriba TODO su código debajo de esta línea
+import matplotlib.pyplot as plt
+from analisis import filtrar_periodo
+
+
+def graficar_tendencia(df, archivo):
+  ejes = df.plot(x ="Año", y=["Nacimientos", "Defunciones"],
+                title="Nacimientos y Defunciones en Costa Rica", 
+                xlabel="Año", ylabel="Cantidad",
+                figsize=(10, 6))
+  plt.savefig(archivo)  
+  return ejes
