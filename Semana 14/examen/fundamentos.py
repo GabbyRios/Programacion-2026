@@ -43,3 +43,68 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+# REQUISITO 1 · a_gwh(kwh)
+
+def a_gwh(kwh):
+    return round(kwh / 1000000, 1)
+
+
+# REQUISITO 2 · pedir_anio(minimo, maximo)
+
+def pedir_anio(minimo, maximo):
+    while True:
+        entrada = input(f"Ingrese un año entre {minimo} y {maximo}: ")
+
+        try:
+            anio = int(entrada)
+
+            if minimo <= anio <= maximo:
+                return anio
+
+            print("El año está fuera del rango permitido.")
+
+        except ValueError:
+            print("Debe ingresar un número entero válido.")
+
+
+# REQUISITO 3 · periodo_dominante(registros)
+
+def periodo_dominante(registros):
+    resultado = {
+        "punta": 0,
+        "valle": 0,
+        "noche": 0
+    }
+
+    for registro in registros:
+        punta = registro["punta"]
+        valle = registro["valle"]
+        noche = registro["noche"]
+
+        if punta >= valle and punta >= noche:
+            resultado["punta"] += 1
+        elif valle >= punta and valle >= noche:
+            resultado["valle"] += 1
+        else:
+            resultado["noche"] += 1
+
+    return resultado
+
+
+# PRUEBAS
+
+if __name__ == "__main__":
+    print("REQUISITO 1")
+    print(a_gwh(4562000))
+
+    print("\nREQUISITO 3")
+    registros = [
+        {"punta": 10, "valle": 20, "noche": 5},
+        {"punta": 8, "valle": 15, "noche": 30},
+        {"punta": 12, "valle": 12, "noche": 4}
+    ]
+    print(periodo_dominante(registros))
+
+    print("\nREQUISITO 2")
+    anio = pedir_anio(2019, 2025)
+    print(anio)
