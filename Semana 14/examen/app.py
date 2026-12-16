@@ -36,3 +36,68 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+from fundamentos import pedir_anio, a_gwh
+from datos import preparar_datos
+from analisis import resumen, planta_record
+from graficos import graficar_por_anio, graficar_por_fuente
+
+
+def mostrar_menu():
+    print("\n=== MENÚ ===")
+    print("1. Resumen general")
+    print("2. Planta récord de un año")
+    print("3. Gráficos")
+    print("0. Salir")
+
+
+def main():
+    datos_cr26 = preparar_datos()
+
+    if datos_cr26 is None:
+        print("No se pudieron cargar los datos.")
+        return
+
+    while True:
+        mostrar_menu()
+        opcion_cr26 = input("Seleccione una opción: ")
+
+        if opcion_cr26 == "1":
+            resumen_cr26 = resumen(datos_cr26)
+
+            print("Registros:", resumen_cr26["registros"])
+            print("Plantas:", resumen_cr26["plantas"])
+            print("Total GWh:", resumen_cr26["total_gwh"])
+            print("Porcentaje_hidrica:", resumen_cr26["porcentaje_hidrica"])
+
+        elif opcion_cr26 == "2":
+            minimo_cr26 = int(datos_cr26["Año"].min())
+            maximo_cr26 = int(datos_cr26["Año"].max())
+
+            anio_cr26 = pedir_anio(minimo_cr26, maximo_cr26)
+
+            resultado_cr26 = planta_record(datos_cr26, anio_cr26)
+
+            if resultado_cr26 is None:
+                print("No hay datos para ese año.")
+            else:
+                planta_cr26, energia_cr26 = resultado_cr26
+
+                print("Planta:", planta_cr26)
+                print("Energía:", f"{a_gwh(energia_cr26):.1f}", "GWh")
+
+        elif opcion_cr26 == "3":
+            graficar_por_anio(datos_cr26, "grafico_anios.png")
+            graficar_por_fuente(datos_cr26, "grafico_fuentes.png")
+
+            print("Gráficos guardados correctamente.")
+
+        elif opcion_cr26 == "0":
+            print("Hasta luego.")
+            break
+
+        else:
+            print("Opción no válida.")
+
+
+if __name__ == "__main__":
+    main()
