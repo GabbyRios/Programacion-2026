@@ -43,3 +43,73 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+# REQUISITO 5 · filtrar_periodo(datos, inicio, fin)
+
+def filtrar_periodo(datos, inicio, fin):
+    datos_cr26 = datos[(datos["Año"] >= inicio) & (datos["Año"] <= fin)]
+    return datos_cr26
+
+
+# REQUISITO 6 · resumen(datos)
+
+def resumen(datos):
+    if len(datos) == 0:
+        return {
+            "registros": 0,
+            "plantas": 0,
+            "total_gwh": 0.0,
+            "porcentaje_hidrica": 0.0
+        }
+
+    total_energia_cr26 = datos["Energia_Total"].sum()
+
+    energia_hidrica_cr26 = datos.loc[
+        datos["Fuente"].str.lower() == "hídrica",
+        "Energia_Total"
+    ].sum()
+
+    return {
+        "registros": len(datos),
+        "plantas": datos["Planta"].nunique(),
+        "total_gwh": round(total_energia_cr26 / 1000000, 1),
+        "porcentaje_hidrica": round(
+            energia_hidrica_cr26 * 100 / total_energia_cr26, 1
+        )
+    }
+
+
+# REQUISITO 7 · planta_record(datos, anio)
+
+def planta_record(datos, anio):
+    datos_cr26 = datos[datos["Año"] == anio]
+
+    if len(datos_cr26) == 0:
+        return None
+
+    energia_por_planta_cr26 = (
+        datos_cr26.groupby("Planta")["Energia_Total"]
+        .sum()
+    )
+
+    planta_cr26 = energia_por_planta_cr26.idxmax()
+    energia_cr26 = int(energia_por_planta_cr26.max())
+
+    return (planta_cr26, energia_cr26)
+
+
+# PRUEBAS
+
+if __name__ == "__main__":
+    from datos import preparar_datos
+
+    datos_cr26 = preparar_datos()
+
+    if datos_cr26 is not None:
+        print("REQUISITO 5")
+        print(filtrar_periodo(datos_cr26, 2021, 2023))
+
+        print("\nREQUISITO 6")
+        print(resumen(datos_cr26))
+
+        print("\nREQUISITO 7")
+        print(planta_record(datos_cr26, 2023))
