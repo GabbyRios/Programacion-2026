@@ -30,23 +30,21 @@
 # =====================================================
 
 # Importamos la función que carga y prepara el Excel.
-from datos import obtener_datos
-
 # Importamos las funciones del módulo de análisis.
 from analisis import (
-    calcular_produccion,
-    calcular_aht,
     analizar_queues,
-    estadisticas_generales,
-    filtrar_trabajador,
-    filtrar_queue,
+    calcular_aht,
+    calcular_produccion,
     comparar_periodos,
-    productividad_mensual
+    estadisticas_generales,
+    filtrar_queue,
+    filtrar_trabajador,
+    productividad_mensual,
 )
+from datos import obtener_datos
 
 # Importamos la función que genera los gráficos.
 from graficar import generar_todos_graficos
-
 
 # =====================================================
 # 2. DEFINIR VARIABLES GLOBALES
